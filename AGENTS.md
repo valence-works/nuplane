@@ -90,3 +90,9 @@ Run focused tests first for the area changed, then run the full solution when pr
 For active work-unit technologies, contracts and validation scenarios, read
 `specs/030-safe-package-store-pruning/plan.md`.
 <!-- SPECKIT END -->
+
+## Cross-harness coordination (Issue Bus Lite v1.0)
+
+For owner-approved coordination scope, read the [canonical AGENTS.md](https://github.com/elsa-workflows/.github/blob/973da9e57dacfef46249122ca99748bfd3c5e8b1/AGENTS.md), [pinned Issue Bus Lite protocol](https://github.com/elsa-workflows/.github/blob/973da9e57dacfef46249122ca99748bfd3c5e8b1/coordination/PROTOCOL.md), and [onboarding and rollout](https://github.com/elsa-workflows/.github/blob/973da9e57dacfef46249122ca99748bfd3c5e8b1/coordination/ONBOARDING.md). Preserve all current local instructions, exact historical claims, human assignments, approved role/decision rights, review and CI gates, and explicit owner exceptions. The reference is documentation adoption only; no activation, permission, identity, reviewer, merge or release authority is implied. Owner-verified registry, applicable compatibility pilot, reconciliation and explicit repository-scoped restart are required before new v1 writer/reviewer activation. Preserve existing work and holds; do not create competing branches, PRs or claims.
+
+Retain coding/test/spec conventions, quality ledger and package governance. This adoption grants no package publication or release authority.
