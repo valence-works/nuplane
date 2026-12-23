@@ -277,7 +277,7 @@ internal sealed class NuGetRemotePackageAcquirer : IScopedRemotePackageAcquirer
             var id = idProperty.GetString();
             if (!string.IsNullOrWhiteSpace(id))
             {
-                return EnsureTrailingSlash(new(id, UriKind.Absolute));
+                return NormalizePackageBaseAddress(serviceIndex, new(id, UriKind.Absolute));
             }
         }
 
@@ -301,8 +301,13 @@ internal sealed class NuGetRemotePackageAcquirer : IScopedRemotePackageAcquirer
         return request;
     }
 
-    private static Uri EnsureTrailingSlash(Uri uri)
+    internal static Uri NormalizePackageBaseAddress(Uri serviceIndex, Uri uri)
     {
+        if (serviceIndex.Scheme == Uri.UriSchemeHttps && uri.Scheme != Uri.UriSchemeHttps)
+        {
+            throw new InvalidOperationException("An HTTPS NuGet service index must advertise an HTTPS PackageBaseAddress.");
+        }
+
         var value = uri.AbsoluteUri;
         return value.EndsWith("/", StringComparison.Ordinal)
             ? uri
