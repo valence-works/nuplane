@@ -835,7 +835,8 @@ that provider unchanged — so a provider addressing secrets by path takes
 of this shape fails options validation at startup, and the rejected value is never echoed in the
 error, because a host that pasted the token itself into `Credentials` is exactly the case that rule
 catches. Credentials remain forbidden on `file://` feeds, and every credentialed feed still has to be
-an HTTPS service index.
+an HTTPS service index. For every HTTPS index, Nuplane requires an HTTPS
+`PackageBaseAddress` for archive downloads. A different HTTPS host, such as a package CDN, is allowed.
 
 **Built-in provider: `env`.** `AddNuplane` registers it, so `secrets://env/MY_FEED_TOKEN` reads that
 process environment variable with no further setup — in a host, and equally in a host-free

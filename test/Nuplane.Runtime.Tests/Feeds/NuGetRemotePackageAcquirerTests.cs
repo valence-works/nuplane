@@ -9,6 +9,32 @@ namespace Nuplane.Runtime.Tests.Feeds;
 
 public sealed class NuGetRemotePackageAcquirerTests
 {
+    [Theory]
+    [InlineData("http://packages.example.test/v3/")]
+    [InlineData("file:///packages/")]
+    public void NormalizePackageBaseAddress_HttpsIndexRejectsNonHttpsResource(string address)
+    {
+        var index = new Uri("https://example.test/index.json");
+
+        var error = Assert.Throws<InvalidOperationException>(
+            () => NuGetRemotePackageAcquirer.NormalizePackageBaseAddress(index, new Uri(address)));
+
+        Assert.Contains("HTTPS PackageBaseAddress", error.Message);
+        Assert.DoesNotContain(address, error.Message);
+    }
+
+    [Theory]
+    [InlineData("https://packages.example.test/v3")]
+    [InlineData("https://packages.example.test/v3/")]
+    public void NormalizePackageBaseAddress_HttpsResourceKeepsOneTrailingSlash(string address)
+    {
+        var index = new Uri("https://example.test/index.json");
+
+        var result = NuGetRemotePackageAcquirer.NormalizePackageBaseAddress(index, new Uri(address));
+
+        Assert.Equal("https://packages.example.test/v3/", result.AbsoluteUri);
+    }
+
     [Fact]
     public async Task AcquireAsync_RemoteArchive_PersistsExactDownloadedContentHash()
     {
